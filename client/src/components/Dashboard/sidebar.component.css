@@ -1,0 +1,156 @@
+/* src/components/Dashboard/sidebar.component.css */
+
+.filter-panel {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 20px;
+    position: sticky;
+    top: 88px;
+  }
+  
+  .filter-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+  
+  .filter-head h3 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: #0f172a;
+  }
+  
+  .filter-head-actions {
+    display: flex;
+    gap: 8px;
+  }
+  
+  .link-btn {
+    background: transparent;
+    border: none;
+    color: #2563eb;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 4px 6px;
+    border-radius: 6px;
+  }
+  
+  .link-btn:hover {
+    background: #eff6ff;
+  }
+  
+  .filter-group {
+    margin-bottom: 18px;
+  }
+  
+  .filter-group label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+  
+  .filter-group select {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 13.5px;
+    background: #fff;
+    color: #0f172a;
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  
+  .filter-group select:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+  }
+  
+  .radio-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .radio-row {
+    display: flex !important;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px !important;
+    font-weight: 400 !important;
+    color: #0f172a !important;
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+    cursor: pointer;
+    padding: 4px 0;
+    margin-bottom: 0 !important;
+  }
+  
+  .radio-row input[type='radio'] {
+    accent-color: #2563eb;
+    width: 14px;
+    height: 14px;
+    cursor: pointer;
+  }
+  
+  .salary-value {
+    color: #2563eb;
+    font-weight: 700;
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 13px;
+  }
+  
+  .filter-group input[type='range'] {
+    width: 100%;
+    accent-color: #2563eb;
+    cursor: pointer;
+  }
+  
+  .range-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11.5px;
+    color: #94a3b8;
+    margin-top: 4px;
+  }
+  
+  .filter-tip {
+    margin-top: 18px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #eff6ff;
+    color: #1e40af;
+    font-size: 12.5px;
+    line-height: 1.4;
+  }
+  
+  @media (max-width: 900px) {
+    .filter-panel {
+      position: static;
+      border: none;
+      padding: 0;
+      background: transparent;
+    }
+  
+    .only-mobile {
+      display: inline-block;
+    }
+  }
+  
+  @media (min-width: 901px) {
+    .only-mobile {
+      display: none;
+    }
+  }
