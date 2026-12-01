@@ -1,5 +1,6 @@
+import { GuestListings } from "./components/Guest/guest.component";
 import React from "react";
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Route, Routes, Navigate } from "react-router-dom";
 import { Login } from "./components/login/login.component";
 import { Signup } from "./components/signup/signup.component";
 import  { Welcome }  from "./components/Dashboard/st_dashboard.component";
@@ -26,10 +27,11 @@ export const AppRouting = () => {
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<Login />} />
+        <Route path="/guest" element={<GuestListings />} />
         <Route path="/register" element={<Signup />} />
 
         {/* Route to Student Dashboard once logged In */}
-        <Route path="/welcome/:name" element={<Welcome />} />
+        <Route path="/welcome/:name" element={localStorage.getItem("currentUser") ? <Welcome /> : <Navigate to="/guest" replace />} />
 
         <Route path="*" element={<PageNotFound />} />
       </Routes>
