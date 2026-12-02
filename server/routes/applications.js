@@ -1,3 +1,5 @@
+// This file contains all the routes used for student application management
+
 const express = require('express');
 const router = express.Router();
 
@@ -129,10 +131,8 @@ router.get('/', authenticate, async (req, res) => {
 });
 
 // Route for withdrawing an application
-router.patch('/:id/withdraw', authenticate, async (req, res) => {
+router.delete('/:id/withdraw', authenticate, async (req, res) => {
     try {
-        const db = getDB();
-        const applications = db.collection("applications");
 
         // Validate the role of the user that the request is coming from
         if(req.user.role !== "student") {
@@ -151,40 +151,20 @@ router.patch('/:id/withdraw', authenticate, async (req, res) => {
             });
         }
 
-        const studentId = new ObjectId(req.user.userId);
-        const appId = new ObjectId(applicationId);
+        const db = getDB();
 
-        // Locate corresponding application
-        const applciation = await applications.findOne({
-            _id: appId,
-            studentId: studentId
+        const result = await db.collection("applications").deleteOne({
+            _id: new ObjectId(applicationId),
+            studentId: new ObjectId(req.user.userId)
         });
 
-        if(!applications) {
+        if(result.deletedCount === 0) {
             return res.status(404).json({
                 message: "Application not found"
             });
         }
 
-        await applications.updateOne(
-            {
-                _id: appId,
-                studentId: studentId,
-                status: "Pending review"
-            },
-            {
-                $set: {
-                    status: "Withdrawn",
-                    withdrawnAt: new Date()
-                }
-            }
-        );
-
-        return res.status(200).json({
-            message: "Application successfully withdrawn",
-            applicationId: applicationId,
-            status: "Withdrawn"
-        });
+        res.json({ message: "Application successfully withdrawn" })
 
     } catch(error) {
         console.error("Withdrawn application error: ", error);

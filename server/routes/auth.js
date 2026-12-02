@@ -1,3 +1,5 @@
+// This file contains all the backend routes used for registration/logins
+
 const express = require('express');
 const router = express.Router();
 
