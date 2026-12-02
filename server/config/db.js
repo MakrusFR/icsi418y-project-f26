@@ -1,13 +1,19 @@
-const mongoose = require('mongoose');
+require('dotenv').config();
 
-const connectDB = async () => {
-    try {
-        await mongoose.connect(process.env.MONGO_URI);
-        console.log('MongoDB connected successfully');
-    } catch (error) {
-        console.error('MongoDB connection failed:', error.message);
-        process.exit(1);
-    }
-};
+const { MongoClient } = require('mongodb');
 
-module.exports = connectDB;
+const client = new MongoClient(process.env.MONGO_URI);
+
+let db;
+
+async function connectDB() {
+    await client.connect();
+    db = client.db('FootPrint');
+    console.log('MongoDB connected successfully');
+}
+
+function getDB() {
+    return db;
+}
+
+module.exports = { connectDB, getDB };

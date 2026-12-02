@@ -1,39 +1,43 @@
+require('dotenv').config();
+
+const { connectDB, getDB } = require('./config/db');
+
+
 
 const express = require('express');
 const cors = require('cors');
-require('dotenv').config();
+
+const authRoutes = require('./routes/auth');
+const applicationRoutes = require('./routes/applications');
 
 const app = express();
 
-// Middleware
-app.use(cors({
-    origin: 'http://localhost:5173'
-}));
+app.use(cors({origin: 'http://localhost:5173'}));
 
 app.use(express.json());
 
-// Test route
+
+app.use('/api/auth', authRoutes);
+app.use('/api/applications', applicationRoutes);
+
+
 app.get('/api/health', (req, res) => {
-    res.json({ message: 'FootPrint server is running!' });
+    res.json({ message: 'Server is running' });
 });
 
 const PORT = process.env.PORT || 9000;
 
-app.listen(PORT, () => {
-    console.log(`Server running on port ${PORT}`);
-});
+async function startServer() {
+    try {
+        await connectDB();
 
-
-
-
-const connectDB = require('./config/db');
-
-const startServer = async () => {
-    await connectDB();
-
-    app.listen(PORT, () => {
-        console.log(`Server running on port ${PORT}`);
-    });
-};
+        app.listen(PORT, () => {
+            console.log(`Server running on port ${PORT}`);
+        });
+    } catch (error) {
+        console.error('Failed to start server:', error);
+        process.exit(1);
+    }
+}
 
 startServer();
