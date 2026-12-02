@@ -5,6 +5,10 @@ import { Login } from "./components/login/login.component";
 import { Signup } from "./components/signup/signup.component";
 import  { Welcome }  from "./components/Dashboard/st_dashboard.component";
 
+import { StudentSignup } from "./components/signup/student-signup.component";
+import { BusinessSignup } from "./components/signup/business-signup.component";
+
+
 import notFoundImg from "./Images/notfoundImage.png";
 
 
@@ -22,6 +26,7 @@ const PageNotFound = () => {
   );
 };
 
+
 export const AppRouting = () => {
   return (
     <BrowserRouter>
@@ -30,8 +35,18 @@ export const AppRouting = () => {
         <Route path="/guest" element={<GuestListings />} />
         <Route path="/register" element={<Signup />} />
 
+        <Route path="/register/student" element={<StudentSignup />} />
+        <Route path="/register/business" element={<BusinessSignup />} />
+
         {/* Route to Student Dashboard once logged In */}
-        <Route path="/welcome/:name" element={localStorage.getItem("currentUser") ? <Welcome /> : <Navigate to="/guest" replace />} />
+        <Route
+          path="/welcome/:name"
+          element={
+            localStorage.getItem("currentUser") 
+              ? <Welcome /> 
+              : <Navigate to="/guest" replace />
+          }
+        />
 
         <Route path="*" element={<PageNotFound />} />
       </Routes>
