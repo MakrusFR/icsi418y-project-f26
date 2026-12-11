@@ -3,7 +3,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { JobCard } from './job_card.component';
 import { JobDetailModal } from './job_detail_modal.component';
 import { Sidebar } from './sidebar.component';
-import { mockJobs } from './mock_jobs';
+//import { mockJobs } from './mock_jobs';
 import './st_dashboard.component.css';
 
 export const Welcome = () => {
@@ -24,6 +24,9 @@ export const Welcome = () => {
   const [selectedJob, setSelectedJob] = useState(null);
   const [showMobileFilters, setShowMobileFilters] = useState(false);
   const [toast, setToast] = useState(null);
+  const [jobs, setJobs] = useState([]);
+  const [jobsLoading, setJobsLoading] = useState(true);
+  const [jobsError, setJobsError] = useState(null);
 
   const [savedIds, setSavedIds] = useState(() => {
     try {
@@ -41,13 +44,76 @@ export const Welcome = () => {
     }
   });
 
+
+  useEffect(() => {
+    const fetchJobs = async () => {
+      try {
+        const response = await fetch("http://localhost:9000/api/jobs");
+
+        if(!response.ok) {
+          throw new Error("Failed to load jobs");
+        }
+
+        const data = await response.json();
+
+        setJobs(data.jobs.map(job => ({
+          ...job,
+          id: job._id
+        })));
+      
+      } catch(error) {
+        console.error("Error fetching jobs: ", error);
+        setJobsError(error.message);
+      } finally {
+        setJobsLoading(false);
+      }
+    };
+
+    fetchJobs();
+  }, []);
+
+  useEffect(() => {
+    const fetchApplications = async () => {
+      try {
+        const token = localStorage.getItem("token");
+
+        const response = await fetch("http://localhost:9000/api/applications", {
+          headers: {
+            "Authorization": `Bearer ${token}`
+          }
+        });
+
+        const data = await response.json();
+
+        if(!response.ok) {
+          throw new Error(data.message || "Failed to load applications");
+        }
+
+        setApplications(data.applications.map(a => ({
+          ...a,
+          jobId: a.jobId.toString(),
+          job: a.job ? {
+            ...a.job,
+            id: a.job._id.toString()
+          } : null
+        })));
+
+      } catch (error) {
+        console.error("Error fetching applications: ", error);
+      }
+    };
+
+    fetchApplications();
+  }, []);
+
+
   useEffect(() => {
     localStorage.setItem('fp_savedJobs', JSON.stringify([...savedIds]));
   }, [savedIds]);
 
-  useEffect(() => {
+  /*useEffect(() => {
     localStorage.setItem('fp_applications', JSON.stringify(applications));
-  }, [applications]);
+  }, [applications]);*/
 
   const showToast = (msg, type = 'success') => {
     setToast({ msg, type, key: Date.now() });
@@ -68,24 +134,69 @@ export const Welcome = () => {
     });
   };
 
-  const applyJob = (job) => {
+  const applyJob = async (job) => {
     if (applications.some(a => a.jobId === job.id)) {
       showToast('You already applied to this job', 'info');
       return;
     }
-    setApplications(prev => [
-      ...prev,
-      { jobId: job.id, appliedAt: new Date().toISOString(), status: 'Pending review' }
-    ]);
+    
+    try {
+      const token = localStorage.getItem("token");
+
+      const response = await fetch("http://localhost:9000/api/applications", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${token}`
+        },
+        body: JSON.stringify({
+          jobId: job.id
+        })
+    });
+
+    const data = await response.json();
+
+    if(!response.ok) {
+      throw new Error(data.message || "Failed to submit application");
+    }
+
+    
     showToast(`Application submitted to ${job.company}`);
     setSelectedJob(null);
+    
+    } catch(error) {
+      console.error("Error submitting application: ", error);
+      showToast(error.message, "error");
+    }
   };
 
-  const withdrawJob = (jobId) => {
+  const withdrawJob = async (applicationId) => {
     if (!window.confirm('Withdraw this application?')) return;
-    setApplications(prev => prev.filter(a => a.jobId !== jobId));
+
+    try {
+      const token = localStorage.getItem("token");
+
+      const response = await fetch(`http://localhost:9000/api/applications/${ applicationId }/withdraw`, {
+        method: "DELETE",
+        headers: {
+          "Authorization": `Bearer ${token}`
+        }
+      });
+
+      const data = await response.json();
+
+      if(!response.ok) {
+        throw new Error(data.message || "Failed to withdraw application");
+      }
+
+    setApplications(prev => prev.filter(a => a._id !== applicationId));
     showToast('Application withdrawn', 'info');
+
+    } catch(error) {
+      console.error("Error withdrawing application: ", error);
+      showToast(error.message, "error");
   };
+}
 
   const appliedIds = useMemo(
     () => new Set(applications.map(a => a.jobId)),
@@ -93,7 +204,7 @@ export const Welcome = () => {
   );
 
   const filteredJobs = useMemo(() => {
-    return mockJobs.filter(j => {
+    return jobs.filter(j => {
       if (search) {
         const s = search.toLowerCase();
         const hay =
@@ -106,11 +217,15 @@ export const Welcome = () => {
       if (filters.minSalary && j.salaryValue < Number(filters.minSalary)) return false;
       return true;
     });
-  }, [search, filters]);
+  }, [jobs, search, filters]);
 
-  const savedJobs = mockJobs.filter(j => savedIds.has(j.id));
+  const savedJobs = jobs.filter(j => savedIds.has(j.id));
   const appliedJobs = applications
-    .map(a => ({ ...a, job: mockJobs.find(j => j.id === a.jobId) }))
+    .map(a => ({
+      ...a,
+      job: a.job
+        ? { ...a.job, id: a.job._id.toString() }
+        : jobs.find(j => j.id === a.jobId) }))
     .filter(a => a.job);
 
   const handleLogout = () => {
@@ -342,7 +457,7 @@ export const Welcome = () => {
                           </button>
                           <button
                             className="btn-ghost danger"
-                            onClick={() => withdrawJob(a.jobId)}
+                            onClick={() => withdrawJob(a._id)}
                           >
                             Withdraw
                           </button>
