@@ -1,0 +1,147 @@
+
+/* General page styling */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f3f6fa;
+    color: #263445;
+}
+
+/* Main form container */
+.auth-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 20px;
+}
+
+/* Form card */
+.auth-card {
+    width: 100%;
+    max-width: 460px;
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 14px;
+    box-shadow: 0 8px 30px rgba(30, 50, 75, 0.09);
+}
+
+.auth-card h2 {
+    text-align: center;
+    color: #183b56;
+    margin-top: 0;
+    margin-bottom: 28px;
+    font-size: 26px;
+}
+
+/* Labels and inputs */
+.auth-card label {
+    display: block;
+    margin-bottom: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #34495e;
+}
+
+.auth-card input {
+    width: 100%;
+    padding: 12px 14px;
+    margin-bottom: 20px;
+    border: 1px solid #d5dee8;
+    border-radius: 7px;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.auth-card input:focus {
+    border-color: #2583a6;
+    box-shadow: 0 0 0 3px rgba(37, 131, 166, 0.12);
+}
+
+/* Buttons */
+.auth-card button {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 7px;
+    background-color: #176b87;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.auth-card button:hover {
+    background-color: #12566d;
+}
+
+.auth-card button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Links and messages */
+.auth-card p {
+    text-align: center;
+    font-size: 14px;
+    margin-top: 20px;
+}
+
+.auth-card a {
+    color: #176b87;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.auth-card a:hover {
+    text-decoration: underline;
+}
+
+.auth-message {
+    text-align: center;
+    padding: 10px;
+    border-radius: 6px;
+    background-color: #eef5f8;
+    color: #176b87;
+    margin-top: 15px;
+}
+
+/* Smaller screens */
+@media (max-width: 500px) {
+    .auth-card {
+        padding: 28px 22px;
+    }
+}
+
+
+/* Signup account type selection */
+.signup-options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.signup-options a {
+    width: 100%;
+}
+
+.signup-options button {
+    width: 100%;
+    cursor: pointer;
+}
+
+.auth-brand {
+    font-size: 32px;
+    font-weight: bold;
+    color: #176b87;
+    text-align: center;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+}
